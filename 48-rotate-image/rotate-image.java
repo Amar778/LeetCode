@@ -1,13 +1,1 @@
-class Solution {
-    public void rotate(int[][] mat) {
-        int n = mat.length, k = n - 1;
-        for (int i = 0; i < n >> 1; i++)
-            for (int j = i; j < k - i; j++) {
-                int t = mat[i][j];
-                mat[i][j] = mat[k - j][i];
-                mat[k - j][i] = mat[k - i][k - j];
-                mat[k - i][k - j] = mat[j][k - i];
-                mat[j][k - i] = t;
-            }
-    }
-}
+class Solution { public void rotate(int[][] matrix) { int rows = matrix.length, cols = matrix[rows - 1].length; for(int i = 0; i < rows; i++){ for(int j = i + 1; j < cols; j++){ int temp = matrix[i][j]; matrix[i][j] = matrix[j][i]; matrix[j][i] = temp; } } int left = 0, right = cols - 1; while(left < right){ for(int i = 0; i < rows; i++){ int temp = matrix[i][left]; matrix[i][left] = matrix[i][right]; matrix[i][right] = temp; } left++; right--; } } }
